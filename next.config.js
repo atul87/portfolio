@@ -3,8 +3,8 @@ const path = require('path')
 const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com data:;
+  style-src 'self' 'unsafe-inline';
+  font-src 'self' data:;
   img-src 'self' data: https: blob:;
   media-src 'self' https: data:;
   connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com;

@@ -56,7 +56,7 @@ async function BlogPage() {
   const blogs = [...localBlogs, ...remoteBlogs];
 
   return (
-    <div className="py-8 lg:py-12">
+    <div className="site-container py-8 lg:py-12">
       <div className="mb-8">
         <Link
           href="/"

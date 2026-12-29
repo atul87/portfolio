@@ -45,20 +45,22 @@ export default async function Home() {
   const blogs = [...localBlogs, ...remoteBlogs];
 
   return (
-    <div>
+    <div className="w-full">
       <HeroSection />
-      <StatsSection />
-      <AboutSection />
-      <WhatIValueSection />
-      <Experience />
-      <Skills />
-      <Projects />
-      <ResearchSection />
-      <Education />
-      <HobbiesSection />
-      <GallerySection />
-      <Blog blogs={blogs} />
-      <ContactSection />
+      <div className="site-container">
+        <StatsSection />
+        <AboutSection />
+        <WhatIValueSection />
+        <Experience />
+        <Skills />
+        <Projects />
+        <ResearchSection />
+        <Education />
+        <HobbiesSection />
+        <GallerySection />
+        <Blog blogs={blogs} />
+        <ContactSection />
+      </div>
     </div>
   )
 };

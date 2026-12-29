@@ -3,7 +3,7 @@ import { FaArrowLeft } from "react-icons/fa";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-16 relative overflow-hidden bg-[#0d1224]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-16 relative overflow-hidden bg-transparent">
       {/* Ambient background glow */}
       <div 
         className="w-[300px] h-[300px] bg-violet-600/15 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 filter blur-3xl pointer-events-none" 

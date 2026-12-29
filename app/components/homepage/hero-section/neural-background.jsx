@@ -335,8 +335,9 @@ export default function NeuralBackground() {
 
   return (
     <div
-      className="absolute inset-0 -top-20 pointer-events-none overflow-hidden -z-10 [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)] opacity-85"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)] opacity-90"
       aria-hidden="true"
+      data-neural-bg="true"
     >
       <canvas
         ref={canvasRef}

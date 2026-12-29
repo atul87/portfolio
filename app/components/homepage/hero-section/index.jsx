@@ -28,7 +28,10 @@ const coderSkills = [
 
 function HeroSection() {
   return (
-    <section className="relative flex flex-col items-center justify-between py-4 lg:py-12">
+    <section
+      id="hero"
+      className="relative isolate w-full overflow-x-clip py-6 lg:py-14"
+    >
       <NeuralBackground />
       <Image
         src="/hero.svg"
@@ -36,11 +39,11 @@ function HeroSection() {
         width={1572}
         height={795}
         sizes="100vw"
-        className="absolute -top-[98px] -z-10"
+        className="pointer-events-none absolute inset-x-0 -top-24 z-0 mx-auto w-full max-w-[1920px] opacity-65"
         priority
       />
 
-      <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8">
+      <div className="site-container relative z-10 grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8">
         <div className="order-1 lg:order-1 flex flex-col items-start justify-center p-2 pb-6 md:pb-10 lg:pt-10">
           <h1 className="text-3xl font-bold leading-10 text-white md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
             Hello, <br />

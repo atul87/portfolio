@@ -7,16 +7,21 @@ import { SiGeeksforgeeks, SiHackerrank, SiLeetcode, SiResearchgate } from "react
 
 function Footer() {
   return (
-    <div className="relative border-t bg-[var(--bg-canvas)] border-[#353951] text-white pb-12 md:pb-0">
-      <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-6 lg:py-10">
+    <footer className="relative z-10 border-t bg-[var(--bg-deep)]/90 border-[var(--border-blue)]/70 text-white pb-36 sm:pb-20 lg:pb-0 backdrop-blur-md">
+      <div className="mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] py-8 lg:py-10">
         <div className="flex justify-center -z-40">
-          <div className="absolute top-0 h-[1px] w-1/2  bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
+          <div className="absolute top-0 h-[1px] w-2/3 bg-gradient-to-r from-transparent via-[var(--accent-primary)]/50 to-transparent"></div>
         </div>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm">
-            © Portfolio by <Link target="_blank" rel="noopener noreferrer" href={personalData.linkedIn} className="text-[var(--accent-primary)] underline underline-offset-4 hover:text-white">{personalData.name}</Link>
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 sm:pr-24 lg:pr-28">
+          <div className="text-center lg:text-left shrink-0">
+            <p className="text-sm text-gray-200">
+              © Portfolio by <Link target="_blank" rel="noopener noreferrer" href={personalData.linkedIn} className="text-[var(--accent-primary)] underline underline-offset-4 hover:text-white">{personalData.name}</Link>
+            </p>
+            <p className="mt-1 font-mono text-xs text-gray-300 lg:whitespace-nowrap">
+              Final-Year B.Tech CSE | Expected Graduation: 2027
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-xs xl:gap-x-4 xl:text-sm">
             <Link
               target="_blank"
               rel="noopener noreferrer"
@@ -90,7 +95,7 @@ function Footer() {
           </div>
         </div>
       </div>
-    </div >
+    </footer>
   );
 };
 

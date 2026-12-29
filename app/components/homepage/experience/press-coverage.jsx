@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { BsNewspaper } from "react-icons/bs";
 import { FaExpand, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
@@ -138,13 +139,13 @@ export default function PressCoverageCard() {
         </div>
       </div>
 
-      {/* Lightbox / Full Article Reading Modal */}
-      {isOpen && (
+      {/* Lightbox / Full Article Reading Modal (portaled to body above header and floating controls) */}
+      {isOpen && typeof document !== "undefined" && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Hindustan Newspaper Coverage - IEEE Defense Research"
-          className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn motion-reduce:animate-none"
+          className="fixed inset-0 z-[1100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn motion-reduce:animate-none"
           onClick={() => setIsOpen(false)}
         >
           <div
@@ -260,7 +261,8 @@ export default function PressCoverageCard() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

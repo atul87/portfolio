@@ -44,10 +44,7 @@ const CORE_VALUES = [
 
 export default function WhatIValueSection() {
   return (
-    <section id="values" className="relative z-40 my-12 lg:my-20 scroll-mt-24">
-      {/* Decorative center ambient glow */}
-      <div className="w-[180px] h-[180px] bg-violet-600/15 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 filter blur-3xl pointer-events-none" />
-
+    <section id="values" className="relative z-40 my-14 lg:my-24 scroll-mt-24">
       {/* Section Header */}
       <div className="text-center mb-10 lg:mb-14">
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
@@ -65,7 +62,7 @@ export default function WhatIValueSection() {
           return (
             <div
               key={item.id}
-              className={`relative rounded-2xl border border-[var(--border-subtle)] frosted-glass p-6 sm:p-7 shadow-xl shadow-indigo-950/30 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-2xl hover:shadow-violet-950/40 group overflow-hidden ${item.hoverBorder}`}
+              className={`surface-card relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)]/80 backdrop-blur-sm p-6 sm:p-7 transition-[transform,border-color] motion-reduce:transition-none duration-200 hover:-translate-y-0.5 group overflow-hidden ${item.hoverBorder}`}
             >
               {/* Top Accent Gradient Border on Hover */}
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent-primary)]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

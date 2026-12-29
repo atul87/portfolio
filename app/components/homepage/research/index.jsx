@@ -3,36 +3,53 @@ import Link from 'next/link';
 import { FaExternalLinkAlt, FaAward } from 'react-icons/fa';
 import { MdOutlineScience, MdMenuBook } from 'react-icons/md';
 import { SiResearchgate } from 'react-icons/si';
+import SectionDivider from '@/app/components/layout/section-divider';
+import CopyDoiButton from './copy-doi-button';
 import { researchData } from '@/utils/data/research-data';
 import { personalData } from '@/utils/data/personal-data';
 
+function ResearchContours({ className }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 280 200" fill="none" className={className}>
+      {Array.from({ length: 8 }).map((_, i) => (
+        <path
+          key={i}
+          d={`M ${280 - i * 18} -8 C ${215 - i * 12} ${70 + i * 10}, ${180 - i * 8} ${140 + i * 8}, 290 ${208 - i * 10}`}
+          stroke="var(--accent-cyan)"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export default function ResearchSection() {
   return (
-    <div id="research" className="relative z-50 border-t my-12 lg:my-24 border-[var(--border-muted)]">
-      <div className="w-[100px] h-[100px] bg-pink-500/20 rounded-full absolute top-6 left-[30%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
+    <section
+      id="research"
+      data-ambient-section="research"
+      className="section-wash section-wash--research relative z-40 my-16 lg:my-28 scroll-mt-20 overflow-hidden"
+    >
+      <SectionDivider tone="cyan" />
+      <ResearchContours className="pointer-events-none absolute top-4 right-0 h-44 w-60 opacity-80" />
 
-      <div className="flex justify-center -translate-y-[1px]">
-        <div className="w-3/4">
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-pink-500 to-transparent w-full" />
-        </div>
-      </div>
-
-      <div className="flex justify-center my-5 lg:py-8">
+      <div className="relative z-10 flex justify-center my-6 lg:py-8">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
-          <span className="bg-[var(--bg-elevated)] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold tracking-wide flex items-center gap-2">
-            <MdOutlineScience className="text-pink-500" size={22} />
+          <span className="w-16 sm:w-24 h-[1px] bg-gradient-to-r from-transparent to-[var(--accent-cyan)]/60"></span>
+          <h2 className="bg-[var(--bg-elevated)] border border-[var(--border-blue)] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold tracking-wide flex items-center gap-2">
+            <MdOutlineScience className="text-cyan-400" size={22} aria-hidden="true" />
             Research & Publications
-          </span>
-          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
+          </h2>
+          <span className="w-16 sm:w-24 h-[1px] bg-gradient-to-l from-transparent to-[var(--accent-cyan)]/60"></span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 pt-6">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 pt-6">
         {researchData.map((paper) => (
           <div
             key={paper.id}
-            className="rounded-xl border border-[var(--border-subtle)] bg-gradient-to-br from-[var(--bg-canvas)]/95 via-[var(--bg-card)]/95 to-[var(--bg-surface)]/95 p-6 lg:p-8 flex flex-col justify-between transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:border-pink-500/50 hover:shadow-xl hover:shadow-pink-500/10 group"
+            className="surface-card rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-section)]/85 backdrop-blur-sm p-6 lg:p-8 flex flex-col justify-between transition-[transform,border-color] motion-reduce:transition-none duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 group"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -50,9 +67,12 @@ export default function ResearchSection() {
                 {paper.title}
               </h3>
 
-              <p className="text-xs font-mono text-gray-400 mb-4">
-                DOI: <span className="text-[var(--accent-primary)]">{paper.doi}</span>
-              </p>
+              <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-mono text-gray-300">
+                <span>
+                  DOI: <span className="text-[var(--accent-primary)]">{paper.doi}</span>
+                </span>
+                <CopyDoiButton doi={paper.doi} />
+              </div>
 
               <p className="text-sm text-gray-300 leading-relaxed mb-6">
                 {paper.description}
@@ -103,6 +123,6 @@ export default function ResearchSection() {
           <FaExternalLinkAlt size={12} className="text-gray-400 group-hover:text-white transition-colors" />
         </Link>
       </div>
-    </div>
+    </section>
   );
 }

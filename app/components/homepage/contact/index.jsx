@@ -8,6 +8,7 @@ import { FaLaptopCode } from 'react-icons/fa';
 import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail } from "react-icons/md";
 import { SiGeeksforgeeks, SiHackerrank, SiLeetcode, SiResearchgate } from "react-icons/si";
+import SectionDivider from '@/app/components/layout/section-divider';
 
 const ContactForm = dynamic(() => import('./contact-form'), {
   loading: () => (
@@ -19,16 +20,29 @@ const ContactForm = dynamic(() => import('./contact-form'), {
 
 function ContactSection() {
   return (
-    <div id="contact" className="my-12 lg:my-16 relative mt-24 text-white">
-      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-8">
-        <span className="bg-[var(--bg-elevated)] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
+    <section
+      id="contact"
+      data-ambient-section="contact"
+      className="section-wash section-wash--contact my-16 lg:my-24 relative pt-6 text-white scroll-mt-20"
+    >
+      <SectionDivider tone="teal" />
+      <div className="relative z-10 hidden lg:flex flex-col items-center absolute top-24 -right-8">
+        <span className="bg-[var(--bg-elevated)] border border-[var(--border-blue)] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
           CONTACT
         </span>
-        <span className="h-36 w-[2px] bg-[var(--bg-elevated)]"></span>
+        <span className="h-36 w-[1px] bg-gradient-to-b from-[var(--accent-primary)]/50 to-transparent"></span>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div className="relative z-10 pt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <ContactForm />
         <div className="lg:w-3/4 ">
+          <div className="surface-card mb-7 rounded-xl border border-[var(--border-blue)] bg-[var(--bg-section)]/80 p-4 backdrop-blur-sm">
+            <p className="font-mono text-xs font-medium text-[var(--accent-primary)]">
+              Final-Year B.Tech CSE | Expected Graduation: 2027
+            </p>
+            <p className="mt-1 text-sm text-gray-300">
+              Open to AI/ML and Full-Stack engineering roles, research collaborations, and remote or relocation opportunities.
+            </p>
+          </div>
           <div className="flex flex-col gap-5 lg:gap-9">
             <p className="text-sm md:text-xl flex items-center gap-3">
               <MdAlternateEmail
@@ -119,7 +133,7 @@ function ContactSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { galleryCategories, galleryData } from "@/utils/data/gallery-data";
@@ -10,16 +11,23 @@ export default function GalleryClient() {
   const [selectedCategory, setSelectedCategory] = useState("ALL EVENTS");
   const [activeModalItem, setActiveModalItem] = useState(null);
 
-  // Close modal on Escape
+  // Close modal on Escape and lock body scroll while open
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setActiveModalItem(null);
       }
     };
+    if (!activeModalItem) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeModalItem]);
 
   // Filter items
   const filteredItems = useMemo(() => {
@@ -103,7 +111,7 @@ export default function GalleryClient() {
                 setActiveModalItem(item);
               }
             }}
-            className="group relative rounded-2xl bg-[var(--bg-navy)]/90 border border-[var(--border-indigo)] overflow-hidden hover:border-[var(--accent-primary)]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-indigo-950/60 cursor-pointer flex flex-col text-left"
+            className="surface-card group relative rounded-2xl bg-[var(--bg-navy)]/90 border border-[var(--border-indigo)] overflow-hidden hover:border-[var(--accent-primary)]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] transition-[transform,border-color] motion-reduce:transition-none duration-200 hover:-translate-y-[3px] cursor-pointer flex flex-col text-left"
           >
             {/* Top gradient highlight */}
             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
@@ -116,7 +124,7 @@ export default function GalleryClient() {
                 fill
                 priority={index < 2}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none"
               />
 
               {/* Hover overlay hint */}
@@ -157,12 +165,12 @@ export default function GalleryClient() {
         ))}
       </div>
 
-      {/* Modal Lightbox Viewer */}
-      {activeModalItem && (
+      {/* Modal Lightbox Viewer (portaled to body to sit above header and floating controls) */}
+      {activeModalItem && typeof document !== "undefined" && createPortal(
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn motion-reduce:animate-none"
+          className="fixed inset-0 z-[1100] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn motion-reduce:animate-none"
           onClick={() => setActiveModalItem(null)}
         >
           <div
@@ -265,7 +273,8 @@ export default function GalleryClient() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

@@ -49,7 +49,7 @@ export default function StatsSection() {
         {stats.map((stat, index) => (
           <div
             key={index}
-            className={`p-4 rounded-xl frosted-glass border border-[var(--border-subtle)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-violet-900/20 ${stat.borderColor} flex flex-col justify-between overflow-hidden`}
+            className={`surface-card p-4 rounded-xl bg-[var(--bg-section)]/80 backdrop-blur-sm border border-[var(--border-subtle)] transition-[transform,border-color] motion-reduce:transition-none duration-200 hover:-translate-y-0.5 ${stat.borderColor} flex flex-col justify-between overflow-hidden`}
           >
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="text-xl lg:text-[1.6rem] leading-tight font-extrabold text-white tracking-tight whitespace-nowrap">

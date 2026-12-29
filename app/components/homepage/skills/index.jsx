@@ -1,5 +1,6 @@
 // @flow strict
 
+import SectionDivider from "@/app/components/layout/section-divider";
 import SkillsShowcase from "./skills-showcase";
 import SoftSkills from "./soft-skills";
 import HackerRankCard from "./hackerrank-card";
@@ -8,14 +9,11 @@ function Skills() {
   return (
     <section
       id="skills"
+      data-ambient-section="skills"
       aria-labelledby="skills-heading"
-      className="relative z-50 my-12 scroll-mt-20 border-t border-[var(--border-muted)] lg:my-24"
+      className="relative z-40 my-16 scroll-mt-28 lg:my-28"
     >
-      <div className="flex justify-center -translate-y-[1px]">
-        <div className="w-3/4">
-          <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
-        </div>
-      </div>
+      <SectionDivider tone="teal" />
 
       <div className="mx-auto mt-10 mb-8 max-w-3xl px-4 text-center sm:px-6 lg:mt-14 lg:mb-10">
         <h2

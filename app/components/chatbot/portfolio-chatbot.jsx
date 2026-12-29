@@ -17,6 +17,58 @@ const suggestions = [
   "How can I contact Atul?",
 ];
 
+function formatInlineMarkdown(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code key={i} className="rounded bg-black/30 px-1 py-0.5 font-mono text-[12px] text-[var(--accent-primary)]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
+function AssistantMessage({ content }) {
+  const lines = String(content || "").split("\n");
+  const blocks = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) continue;
+
+    if (/^[-*]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+        i += 1;
+      }
+      i -= 1;
+      blocks.push(
+        <ul key={i} className="my-1.5 list-disc space-y-1 pl-4 text-[13px] leading-relaxed">
+          {items.map((item, idx) => (
+            <li key={idx}>{formatInlineMarkdown(item)}</li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    blocks.push(
+      <p key={i} className="mt-1.5 first:mt-0 text-[13px] leading-relaxed">
+        {formatInlineMarkdown(trimmed)}
+      </p>
+    );
+  }
+
+  return <div>{blocks}</div>;
+}
+
 export default function PortfolioChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -141,7 +193,11 @@ export default function PortfolioChatbot() {
                 <span className="portfolio-chat__role">
                   {message.role === "assistant" ? "Assistant" : "You"}
                 </span>
-                <p>{message.content}</p>
+                {message.role === "assistant" ? (
+                  <AssistantMessage content={message.content} />
+                ) : (
+                  <p>{message.content}</p>
+                )}
               </div>
             ))}
 

@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen">
+    <div className="site-container min-h-screen">
       <GalleryClient />
     </div>
   );

@@ -301,7 +301,7 @@ export default async function BlogArticlePage({ params }) {
       : null;
 
   return (
-    <article className="mx-auto max-w-3xl py-8 sm:py-14">
+    <article className="mx-auto max-w-3xl px-6 py-8 sm:px-12 sm:py-14">
       {/* Back button */}
       <nav aria-label="Breadcrumb" className="mb-6">
         <Link

@@ -1,13 +1,38 @@
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "./components/footer";
+import AmbientSpotlight from "./components/helper/ambient-spotlight";
 import ScrollToTop from "./components/helper/scroll-to-top";
+import AmbientBackground from "./components/layout/ambient-background";
 import Navbar from "./components/navbar";
 import PortfolioChatbot from "./components/chatbot/portfolio-chatbot";
 import "./css/card.scss";
 import "./css/globals.scss";
-const inter = Inter({ subsets: ["latin"] });
+
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "500 700",
+  style: "normal",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 500",
+  style: "normal",
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://portfolio-five-black-83.vercel.app"),
@@ -78,25 +103,31 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className={inter.className}>
+      <body className="font-sans relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        <AmbientBackground />
+        <AmbientSpotlight />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#16f2b3] focus:text-black focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--accent-primary)] focus:text-[var(--accent-ink)] focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
         >
           Skip to main content
         </a>
-        <main id="main-content" className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
-          <Navbar />
+        <Navbar />
+        <main id="main-content" className="relative z-10 min-h-screen w-full">
           {children}
-          <ScrollToTop />
         </main>
+        <ScrollToTop />
         <Footer />
         <PortfolioChatbot />
       </body>

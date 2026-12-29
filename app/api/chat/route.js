@@ -102,6 +102,7 @@ function getPortfolioContext() {
   ];
 
   const competitiveRanks = {
+    youngTurks2026: "Naukri Campus Young Turks 2026 (SAT) - Round 1 Rank #1318 (Merit Certificate, 99.67 percentile) and Round 2 Rank #75 nationwide in Coding, Data Science & AI track",
     tcsCodeVita: "Season 13 - Global Rank 7007 out of 100,000+ competitive coders",
     ncat: "National College Aptitude Test - AIR 7361 (88+ percentile)",
     hackerrank: "5-star Gold badge in Python (5/5 stars) and 4-star Silver badge in Problem Solving (4/5 stars) on HackerRank (https://www.hackerrank.com/profile/atulverma15704)",

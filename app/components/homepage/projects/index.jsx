@@ -77,18 +77,17 @@ const Projects = () => {
   }, [selectedCategory]);
 
   return (
-    <div id='projects' className="relative z-50 my-12 lg:my-24 scroll-mt-20">
-      <div className="sticky top-10 z-20">
-        <div className="w-[80px] h-[80px] bg-violet-100 rounded-full absolute -top-3 left-0 translate-x-1/2 filter blur-3xl opacity-30 pointer-events-none"></div>
+    <section id='projects' data-ambient-section="projects" className="section-wash section-wash--projects relative z-40 my-16 lg:my-28 scroll-mt-20">
+      <div className="sticky top-24 z-20 pt-1">
         <div className="flex items-center justify-start relative">
-          <span className="bg-[var(--bg-elevated)] absolute left-0 w-fit text-white px-5 py-3 text-xl rounded-md font-semibold tracking-wide">
+          <h2 className="bg-[var(--bg-elevated)] absolute left-0 w-fit text-white px-5 py-2 text-lg sm:text-xl rounded-md font-semibold tracking-wide border border-[var(--border-blue)] shadow-md shadow-[var(--bg-deep)]/60">
             PROJECTS
-          </span>
-          <span className="w-full h-[2px] bg-[var(--bg-elevated)]"></span>
+          </h2>
+          <span className="w-full h-[1px] bg-gradient-to-r from-[var(--accent-violet)]/60 via-[var(--border-blue)] to-transparent"></span>
         </div>
       </div>
 
-      <div className="pt-20">
+      <div className="relative z-10 pt-24">
         <div className="text-center max-w-2xl mx-auto mb-8 px-4">
           <p className="text-sm md:text-base text-gray-400">
             A curated showcase of autonomous AI agents, machine learning pipelines, and production full-stack systems.
@@ -131,7 +130,7 @@ const Projects = () => {
               key={project.id || index}
               className="sticky-card w-full mx-auto max-w-2xl sticky"
               style={{
-                top: `calc(4.5rem + ${index * 12}px)`,
+                top: `calc(8.5rem + ${index * 10}px)`,
                 zIndex: index + 10,
               }}
             >
@@ -142,7 +141,7 @@ const Projects = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

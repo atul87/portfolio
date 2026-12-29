@@ -59,7 +59,7 @@ function BlogCard({ blog }) {
   const theme = getBlogTheme(blog.iconType);
 
   return (
-    <div className="border border-[#1d293a] hover:border-violet-500/60 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 bg-[var(--bg-card)]/90 rounded-xl relative group flex flex-col justify-between overflow-hidden hover:shadow-xl hover:shadow-violet-900/20 hover:-translate-y-1">
+    <div className="surface-card border border-[#1d293a] hover:border-violet-400/60 transition-[transform,border-color] motion-reduce:transition-none duration-200 bg-[var(--bg-card)]/90 rounded-xl relative group flex flex-col justify-between overflow-hidden hover:-translate-y-[3px]">
       <div>
         <Link
           href={href}
@@ -94,7 +94,7 @@ function BlogCard({ blog }) {
                 alt={blog?.title || "Blog post cover"}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 loading="lazy"
-                className="h-full w-full object-cover group-hover:scale-105 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300"
+                className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform motion-reduce:transition-none duration-200"
               />
             </div>
           )}
