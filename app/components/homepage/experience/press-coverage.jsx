@@ -29,7 +29,7 @@ export default function PressCoverageCard() {
   return (
     <>
       {/* Press Coverage Card in Experience Section */}
-      <div className="w-full rounded-2xl border border-[#2a2e5a] bg-[#101123]/90 hover:border-[#16f2b3]/60 transition-all duration-300 p-4 sm:p-5 relative overflow-hidden shadow-2xl shadow-indigo-950/40">
+      <div className="w-full rounded-2xl border border-[var(--border-panel)] bg-[var(--bg-panel)]/90 hover:border-[var(--accent-primary)]/60 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 p-4 sm:p-5 relative overflow-hidden shadow-2xl shadow-indigo-950/40">
         {/* Ambient background glow */}
         <Image
           src="/blur-23.svg"
@@ -41,13 +41,13 @@ export default function PressCoverageCard() {
         />
 
         {/* Top Header Tag */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#1f295c]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-indigo)]">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-[#16f2b3]/10 text-[#16f2b3]">
+            <div className="p-1.5 rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
               <BsNewspaper size={18} />
             </div>
             <div>
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#16f2b3]">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 National Press Coverage
               </span>
               <p className="text-[11px] text-gray-400 font-mono">
@@ -56,7 +56,7 @@ export default function PressCoverageCard() {
             </div>
           </div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-pink-500/10 text-pink-400 border border-pink-500/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse motion-reduce:animate-none" />
             Media Spotlight
           </span>
         </div>
@@ -68,7 +68,7 @@ export default function PressCoverageCard() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label="Enlarge newspaper clipping"
-            className="sm:col-span-5 relative group/img cursor-pointer rounded-xl overflow-hidden border border-[#2a2e5a] hover:border-[#16f2b3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16f2b3] transition-all duration-300 bg-black/40 shadow-inner aspect-[4/5] max-h-[260px] sm:max-h-[300px] flex items-center justify-center p-0 w-full"
+            className="sm:col-span-5 relative group/img cursor-pointer rounded-xl overflow-hidden border border-[var(--border-panel)] hover:border-[var(--accent-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 bg-black/40 shadow-inner aspect-[4/5] max-h-[260px] sm:max-h-[300px] flex items-center justify-center p-0 w-full"
             title="Click to view full newspaper clipping"
           >
             <Image
@@ -76,11 +76,11 @@ export default function PressCoverageCard() {
               alt="Hindustan Newspaper Coverage - Atul IEEE Defense Research"
               fill
               sizes="(max-width: 640px) 100vw, 220px"
-              className="object-contain object-top group-hover/img:scale-105 transition-transform duration-500"
+              className="object-contain object-top group-hover/img:scale-105 transition-transform motion-reduce:transition-none duration-500"
             />
             {/* Hover overlay hint */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-center">
-              <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#16f2b3] text-black font-semibold text-xs shadow-lg">
+              <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-black font-semibold text-xs shadow-lg">
                 <FaExpand size={11} />
                 <span>Read Full Article</span>
               </span>
@@ -90,10 +90,10 @@ export default function PressCoverageCard() {
           {/* Description & Highlights */}
           <div className="sm:col-span-7 flex flex-col justify-between h-full">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-[#16f2b3] transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-[var(--accent-primary)] transition-colors">
                 Featured in Hindustan: IEEE Defense Research
               </h3>
-              <p className="text-xs text-[#16f2b3] font-medium mt-1">
+              <p className="text-xs text-[var(--accent-primary)] font-medium mt-1">
                 एलेनहाउस के डिफेंस से जुड़े शोधपत्र राष्ट्रीय स्तर पर प्रकाशित
               </p>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mt-2.5">
@@ -101,7 +101,7 @@ export default function PressCoverageCard() {
               </p>
 
               {/* Red-dot highlights from newspaper */}
-              <ul className="mt-3 space-y-1.5 text-xs text-gray-400 pl-3 border-l-2 border-[#16f2b3]/40">
+              <ul className="mt-3 space-y-1.5 text-xs text-gray-400 pl-3 border-l-2 border-[var(--accent-primary)]/40">
                 <li className="leading-tight">
                   <span className="text-gray-200 font-medium">National Praise:</span> Applauded by defense engineers and academic leadership for proactive zero-day SCADA defense.
                 </li>
@@ -112,15 +112,15 @@ export default function PressCoverageCard() {
             </div>
 
             {/* Tags & Action Button */}
-            <div className="mt-4 pt-3 border-t border-[#1f295c]/60 flex flex-wrap items-center justify-between gap-2">
+            <div className="mt-4 pt-3 border-t border-[var(--border-indigo)]/60 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-gray-300 border border-[#222d6e]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-gray-300 border border-[var(--border-chip)]">
                   #IEEE
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-[#16f2b3] border border-[#222d6e]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-[var(--accent-primary)] border border-[var(--border-chip)]">
                   #DefenseCyber
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-gray-300 border border-[#222d6e]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-gray-300 border border-[var(--border-chip)]">
                   #HindustanDaily
                 </span>
               </div>
@@ -128,7 +128,7 @@ export default function PressCoverageCard() {
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-violet-600/30 hover:bg-violet-600/50 text-violet-200 border border-violet-500/40 hover:border-violet-400 transition-all cursor-pointer"
+                className="inline-flex min-h-10 items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-violet-600/30 hover:bg-violet-600/50 text-violet-200 border border-violet-500/40 hover:border-violet-400 transition-[transform,opacity,background-color,border-color,color,box-shadow] cursor-pointer"
               >
                 <FaExpand size={10} />
                 <span>Enlarge Clipping</span>
@@ -144,17 +144,17 @@ export default function PressCoverageCard() {
           role="dialog"
           aria-modal="true"
           aria-label="Hindustan Newspaper Coverage - IEEE Defense Research"
-          className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn motion-reduce:animate-none"
           onClick={() => setIsOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c102b] border border-[#1f295c] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-4xl max-h-[92vh] bg-[#0c102b] border border-[var(--border-indigo)] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f295c] bg-[#090d24]/90">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border-indigo)] bg-[var(--bg-deep)]/90">
               <div className="flex items-center gap-2.5">
-                <BsNewspaper className="text-[#16f2b3]" size={20} />
+                <BsNewspaper className="text-[var(--accent-primary)]" size={20} />
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-white">
                     Hindustan Newspaper (हिन्दुस्तान) — Press Coverage
@@ -179,7 +179,7 @@ export default function PressCoverageCard() {
             <div className="overflow-y-auto p-4 sm:p-6 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                 {/* Full Newspaper Image Preview */}
-                <div className="md:col-span-6 relative w-full aspect-[448/965] min-h-[420px] max-h-[70vh] rounded-xl overflow-hidden bg-black/60 border border-[#1f295c]">
+                <div className="md:col-span-6 relative w-full aspect-[448/965] min-h-[420px] max-h-[70vh] rounded-xl overflow-hidden bg-black/60 border border-[var(--border-indigo)]">
                   <Image
                     src="/image/press-coverage-hindustan.png"
                     alt="Original Hindustan Newspaper Article Clipping"
@@ -193,8 +193,8 @@ export default function PressCoverageCard() {
                 {/* Article Transcription & Context */}
                 <div className="md:col-span-6 space-y-4">
                   {/* Article Title in Hindi & English */}
-                  <div className="p-4 rounded-xl bg-[#101638] border border-[#1f295c]">
-                    <span className="text-[11px] font-mono text-[#16f2b3] uppercase tracking-wider block mb-1">
+                  <div className="p-4 rounded-xl bg-[#101638] border border-[var(--border-indigo)]">
+                    <span className="text-[11px] font-mono text-[var(--accent-primary)] uppercase tracking-wider block mb-1">
                       Newspaper Headline
                     </span>
                     <h4 className="text-lg font-bold text-white leading-snug">
@@ -207,7 +207,7 @@ export default function PressCoverageCard() {
 
                   {/* Highlights from Article */}
                   <div className="space-y-2 text-xs sm:text-sm text-gray-300">
-                    <div className="flex items-start gap-2 p-3 rounded-lg bg-[#121942]/60 border border-[#1d2760]">
+                    <div className="flex items-start gap-2 p-3 rounded-lg bg-[var(--bg-indigo)]/60 border border-[#1d2760]">
                       <span className="text-pink-400 font-bold mt-0.5">■</span>
                       <div>
                         <strong className="text-white">डिफेंस से जुड़े शोध को देश के इंजीनियर्स व वैज्ञानिकों ने सराहा:</strong>
@@ -217,7 +217,7 @@ export default function PressCoverageCard() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2 p-3 rounded-lg bg-[#121942]/60 border border-[#1d2760]">
+                    <div className="flex items-start gap-2 p-3 rounded-lg bg-[var(--bg-indigo)]/60 border border-[#1d2760]">
                       <span className="text-pink-400 font-bold mt-0.5">■</span>
                       <div>
                         <strong className="text-white">छात्रों की इस उपलब्धि पर संस्थान के नेतृत्व ने दी बधाई:</strong>
@@ -250,7 +250,7 @@ export default function PressCoverageCard() {
                       href="https://doi.org/10.1109/ISCS69371.2025.11386415"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-gradient-to-r from-[#16f2b3] to-emerald-400 text-black hover:opacity-95 transition-all shadow-lg shadow-[#16f2b3]/20"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-gradient-to-r from-[var(--accent-primary)] to-emerald-400 text-black hover:opacity-95 transition-[transform,opacity,background-color,border-color,color,box-shadow] shadow-lg shadow-[var(--accent-primary)]/20"
                     >
                       <FaExternalLinkAlt size={11} />
                       <span>View Official IEEE Publication (DOI)</span>

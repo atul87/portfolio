@@ -1,48 +1,38 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-const CORE_A11Y_RULES = [
-  "aria-allowed-attr",
-  "aria-hidden-focus",
-  "aria-required-attr",
-  "aria-required-children",
-  "aria-required-parent",
-  "aria-roles",
-  "aria-valid-attr-value",
-  "aria-valid-attr",
-  "button-name",
-  "duplicate-id",
-  "image-alt",
-  "input-button-name",
-  "landmark-no-duplicate-banner",
-  "landmark-no-duplicate-contentinfo",
-  "landmark-no-duplicate-main",
-  "valid-lang",
-];
-
 test.describe("Automated Accessibility (a11y) Audits", () => {
-  test("homepage adheres to core ARIA and accessibility rules", async ({ page }) => {
+  test("homepage meets full WCAG 2A/2AA accessibility rules", async ({ page }) => {
     await page.goto("/");
     const results = await new AxeBuilder({ page })
-      .withRules(CORE_A11Y_RULES)
+      .withTags(["wcag2a", "wcag2aa"])
       .analyze();
 
     expect(results.violations).toEqual([]);
   });
 
-  test("blog page adheres to core ARIA and accessibility rules", async ({ page }) => {
+  test("blog index meets full WCAG 2A/2AA accessibility rules", async ({ page }) => {
     await page.goto("/blog");
     const results = await new AxeBuilder({ page })
-      .withRules(CORE_A11Y_RULES)
+      .withTags(["wcag2a", "wcag2aa"])
       .analyze();
 
     expect(results.violations).toEqual([]);
   });
 
-  test("gallery page adheres to core ARIA and accessibility rules", async ({ page }) => {
+  test("blog article page meets full WCAG 2A/2AA accessibility rules", async ({ page }) => {
+    await page.goto("/blog/naukri-campus-young-turks-2026-journey");
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa"])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+
+  test("gallery page meets full WCAG 2A/2AA accessibility rules", async ({ page }) => {
     await page.goto("/gallery");
     const results = await new AxeBuilder({ page })
-      .withRules(CORE_A11Y_RULES)
+      .withTags(["wcag2a", "wcag2aa"])
       .analyze();
 
     expect(results.violations).toEqual([]);

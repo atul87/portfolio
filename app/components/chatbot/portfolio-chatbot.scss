@@ -7,8 +7,8 @@
   --chat-muted: #9baac2;
 
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 16px;
+  bottom: 16px;
   z-index: 999;
   font-family: inherit;
   color: var(--chat-text);
@@ -30,44 +30,43 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 52px;
-    min-width: 52px;
-    padding: 0 20px;
-    border: 1px solid rgba(22, 242, 179, 0.6);
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(22, 242, 179, 0.55);
     border-radius: 999px;
     background: linear-gradient(135deg, #16f2b3 0%, #00d293 100%);
     color: #04121a;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
-    box-shadow: 0 8px 30px rgba(22, 242, 179, 0.35);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 22px rgba(22, 242, 179, 0.28);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 35px rgba(22, 242, 179, 0.5);
+      transform: scale(1.04);
+      box-shadow: 0 8px 28px rgba(22, 242, 179, 0.42);
     }
 
     &--open {
       padding: 0;
-      width: 52px;
-      height: 52px;
+      width: 46px;
+      height: 46px;
       background: #141b38;
       border-color: #27376d;
       color: #fff;
-      font-size: 24px;
+      font-size: 22px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
     }
 
     &-icon {
-      font-size: 18px;
+      font-size: 15px;
       display: inline-block;
     }
 
     &-text {
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      font-size: 13px;
+      letter-spacing: 0.02em;
+      font-size: 12px;
     }
   }
 
@@ -141,7 +140,7 @@
     line-height: 1;
     display: grid;
     place-items: center;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 
     &:hover {
       color: #fff;
@@ -363,10 +362,22 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .portfolio-chat {
-    right: 12px;
-    bottom: 12px;
+    right: 14px;
+    bottom: 14px;
+
+    &__launcher {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0;
+    }
+
+    &__launcher-text {
+      display: none;
+    }
 
     &__panel {
       position: fixed;

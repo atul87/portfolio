@@ -1,72 +1,37 @@
 // @flow strict
 
-import { skillsData } from "@/utils/data/skills";
-import { skillsImage } from "@/utils/skill-image";
-import Image from "next/image";
-import Marquee from "react-fast-marquee";
+import SkillsShowcase from "./skills-showcase";
 import SoftSkills from "./soft-skills";
 import HackerRankCard from "./hackerrank-card";
 
 function Skills() {
   return (
-    <div id="skills" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20">
-      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
-
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="relative z-50 my-12 scroll-mt-20 border-t border-[var(--border-muted)] lg:my-24"
+    >
       <div className="flex justify-center -translate-y-[1px]">
         <div className="w-3/4">
-          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent w-full" />
+          <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
         </div>
       </div>
 
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold tracking-wide">
-            Skills
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      <div className="w-full my-8 lg:my-12">
-        <Marquee
-          gradient={false}
-          speed={80}
-          pauseOnHover={true}
-          pauseOnClick={true}
-          delay={0}
-          play={true}
-          direction="left"
+      <div className="mx-auto mt-10 mb-8 max-w-3xl px-4 text-center sm:px-6 lg:mt-14 lg:mb-10">
+        <h2
+          id="skills-heading"
+          className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-tight"
+          style={{ overflowWrap: "break-word", minWidth: 0 }}
         >
-          {skillsData.map((skill, id) => (
-            <div className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-500 m-3 sm:m-5 rounded-lg group relative hover:scale-[1.15] cursor-pointer"
-              key={id}>
-              <div className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none shadow-gray-50 group-hover:border-violet-500 transition-all duration-500">
-                <div className="flex -translate-y-[1px] justify-center">
-                  <div className="w-3/4">
-                    <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
-                  </div>
-                </div>
-                <div className="flex flex-col items-center justify-center gap-3 p-6">
-                  <div className="h-10 w-10 flex items-center justify-center">
-                    <Image
-                      src={skillsImage(skill)?.src || "/skills/default.svg"}
-                      alt={skill}
-                      width={40}
-                      height={40}
-                      sizes="40px"
-                      loading="lazy"
-                      className="h-10 w-10 object-contain rounded-lg"
-                    />
-                  </div>
-                  <p className="text-white text-sm sm:text-lg">
-                    {skill}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </Marquee>
+          Building Smarter Products with the Right Technology Stack
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-[var(--text-muted)] sm:text-base">
+          Tools and technologies across front-end, back-end, databases, cloud, DevOps, AI/ML, and UI/UX design.
+        </p>
+      </div>
+
+      <div className="w-full my-6 lg:my-10">
+        <SkillsShowcase />
       </div>
 
       {/* HackerRank Achievements Feature */}
@@ -74,8 +39,8 @@ function Skills() {
 
       {/* Dedicated Soft Skills Section */}
       <SoftSkills />
-    </div>
+    </section>
   );
-};
+}
 
 export default Skills;

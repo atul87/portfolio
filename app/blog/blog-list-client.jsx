@@ -55,7 +55,7 @@ export default function BlogListClient({ initialBlogs = [] }) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search articles by title, topic, or keyword..."
             aria-label="Search articles"
-            className="w-full pl-11 pr-10 py-3 bg-[#10172d] border border-[#25213b] rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#16f2b3] focus:ring-1 focus:ring-[#16f2b3] transition-all"
+            className="w-full pl-11 pr-10 py-3 bg-[var(--bg-card)] border border-[var(--border-muted)] rounded-full text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-[transform,opacity,background-color,border-color,color,box-shadow]"
           />
           {searchQuery && (
             <button
@@ -84,16 +84,16 @@ export default function BlogListClient({ initialBlogs = [] }) {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-[transform,opacity,background-color,border-color,color,box-shadow] ${
                   isActive
                     ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-md shadow-violet-900/40"
-                    : "bg-[#10172d] text-gray-300 border border-[#25213b] hover:border-violet-500/50 hover:text-white"
+                    : "bg-[var(--bg-card)] text-gray-300 border border-[var(--border-muted)] hover:border-violet-500/50 hover:text-white"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? "bg-black/25 text-white" : "bg-[#1a1443] text-gray-400"
+                    isActive ? "bg-black/25 text-white" : "bg-[var(--bg-elevated)] text-gray-400"
                   }`}
                 >
                   {count}
@@ -116,7 +116,7 @@ export default function BlogListClient({ initialBlogs = [] }) {
               setSelectedCategory("all");
               setSearchQuery("");
             }}
-            className="text-[#16f2b3] hover:underline"
+            className="text-[var(--accent-primary)] hover:underline"
           >
             Reset filters
           </button>
@@ -131,7 +131,7 @@ export default function BlogListClient({ initialBlogs = [] }) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 px-4 max-w-md mx-auto bg-[#10172d]/60 rounded-xl border border-[#25213b]">
+        <div className="text-center py-16 px-4 max-w-md mx-auto bg-[var(--bg-card)]/60 rounded-xl border border-[var(--border-muted)]">
           <p className="text-gray-300 font-medium mb-2">No matching articles found</p>
           <p className="text-xs text-gray-400 mb-4">
             Try adjusting your search query or selecting a different category filter.

@@ -60,7 +60,7 @@ async function BlogPage() {
       <div className="mb-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#16f2b3] transition-colors hover:text-pink-400 focus-visible:ring-2 focus-visible:ring-[#16f2b3] focus:outline-none rounded-md px-2 py-1"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] transition-colors hover:text-pink-400 focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus:outline-none rounded-md px-2 py-1"
         >
           <FaArrowLeft size={12} />
           Back to Portfolio
@@ -69,12 +69,12 @@ async function BlogPage() {
 
       <div className="flex justify-center my-4 lg:py-4">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-6 text-2xl font-bold rounded-md flex items-center gap-2">
+          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
+          <span className="bg-[var(--bg-elevated)] w-fit text-white p-2 px-6 text-2xl font-bold rounded-md flex items-center gap-2">
             <MdArticle className="text-violet-400" size={26} />
             All Blogs & Articles
           </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
         </div>
       </div>
 

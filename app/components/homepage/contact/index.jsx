@@ -12,7 +12,7 @@ import { SiGeeksforgeeks, SiHackerrank, SiLeetcode, SiResearchgate } from "react
 const ContactForm = dynamic(() => import('./contact-form'), {
   loading: () => (
     <div className="max-w-3xl rounded-lg border border-[#464c6a] p-3 lg:p-5">
-      <p className="text-sm text-[#d3d8e8]">Loading contact form...</p>
+      <p className="text-sm text-[var(--text-secondary)]">Loading contact form...</p>
     </div>
   ),
 });
@@ -21,10 +21,10 @@ function ContactSection() {
   return (
     <div id="contact" className="my-12 lg:my-16 relative mt-24 text-white">
       <div className="hidden lg:flex flex-col items-center absolute top-24 -right-8">
-        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
+        <span className="bg-[var(--bg-elevated)] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
           CONTACT
         </span>
-        <span className="h-36 w-[2px] bg-[#1a1443]"></span>
+        <span className="h-36 w-[2px] bg-[var(--bg-elevated)]"></span>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <ContactForm />
@@ -32,36 +32,36 @@ function ContactSection() {
           <div className="flex flex-col gap-5 lg:gap-9">
             <p className="text-sm md:text-xl flex items-center gap-3">
               <MdAlternateEmail
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-2 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <a href={`mailto:${personalData.email}`} className="hover:text-[#16f2b3] transition-colors duration-200">
+              <a href={`mailto:${personalData.email}`} className="hover:text-[var(--accent-primary)] transition-colors duration-200">
                 {personalData.email}
               </a>
             </p>
             {personalData.secondaryEmail && (
               <p className="text-sm md:text-xl flex items-center gap-3">
                 <MdAlternateEmail
-                  className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                  className="bg-[var(--icon-surface)] p-2 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                   size={36}
                 />
-                <a href={`mailto:${personalData.secondaryEmail}`} className="hover:text-[#16f2b3] transition-colors duration-200">
+                <a href={`mailto:${personalData.secondaryEmail}`} className="hover:text-[var(--accent-primary)] transition-colors duration-200">
                   {personalData.secondaryEmail}
                 </a>
               </p>
             )}
             <p className="text-sm md:text-xl flex items-center gap-3">
               <IoMdCall
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-2 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
-              <a href={`tel:${personalData.phone}`} className="hover:text-[#16f2b3] transition-colors duration-200">
+              <a href={`tel:${personalData.phone}`} className="hover:text-[var(--accent-primary)] transition-colors duration-200">
                 {personalData.phone}
               </a>
             </p>
             <p className="text-sm md:text-xl flex items-center gap-3">
               <CiLocationOn
-                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-2 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={36}
               />
               <span>
@@ -72,43 +72,47 @@ function ContactSection() {
           <div className="mt-8 lg:mt-16 flex flex-wrap items-center gap-3 lg:gap-8">
             <Link target="_blank" rel="noopener noreferrer" href={personalData.github} aria-label="GitHub Profile">
               <IoLogoGithub
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.linkedIn} aria-label="LinkedIn Profile">
               <BiLogoLinkedin
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.leetcode} aria-label="LeetCode Profile">
               <SiLeetcode
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                aria-hidden="true"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.geeksforgeeks} aria-label="GeeksforGeeks Profile">
               <SiGeeksforgeeks
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                aria-hidden="true"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.code360} aria-label="Naukri Code360 Profile">
               <FaLaptopCode
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.hackerrank} aria-label="HackerRank Profile">
               <SiHackerrank
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                aria-hidden="true"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>
             <Link target="_blank" rel="noopener noreferrer" href={personalData.researchGate} aria-label="ResearchGate Profile">
               <SiResearchgate
-                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                aria-hidden="true"
+                className="bg-[var(--icon-surface)] p-3 rounded-full hover:bg-[var(--accent-primary)] hover:scale-110 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 text-gray-800 cursor-pointer"
                 size={48}
               />
             </Link>

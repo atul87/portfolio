@@ -81,8 +81,21 @@ import dotnetcore from '../app/assets/svg/skills/dotnetcore.svg'
 import kubernetes from '../app/assets/svg/skills/kubernetes.svg'
 import linux from '../app/assets/svg/skills/linux.svg'
 import sqlalchemy from '../app/assets/svg/skills/sqlalchemy.svg'
+import sqlite from '../app/assets/svg/skills/sqlite.svg'
 import fastapi from '../app/assets/svg/skills/fastapi.svg'
 import node from '../app/assets/svg/skills/node.svg'
+import express from '../app/assets/svg/skills/express.svg'
+import mariadb from '../app/assets/svg/skills/mariadb.svg'
+import redis from '../app/assets/svg/skills/redis.svg'
+import digitalocean from '../app/assets/svg/skills/digitalocean.svg'
+import vercel from '../app/assets/svg/skills/vercel.svg'
+import jenkins from '../app/assets/svg/skills/jenkins.svg'
+import githubActions from '../app/assets/svg/skills/github-actions.svg'
+import terraform from '../app/assets/svg/skills/terraform.svg'
+import ansible from '../app/assets/svg/skills/ansible.svg'
+import keras from '../app/assets/svg/skills/keras.svg'
+import openai from '../app/assets/svg/skills/openai.svg'
+import langchain from '../app/assets/svg/skills/langchain.svg'
 
 
 
@@ -90,8 +103,10 @@ export const skillsImage = (skill) => {
   const skillID = skill.toLowerCase();
   switch (skillID) {
     case 'gcp':
+    case 'google cloud':
       return gcp;
     case 'html':
+    case 'html5':
       return html;
     case 'photoshop':
       return photoshop;
@@ -104,26 +119,35 @@ export const skillsImage = (skill) => {
     case 'after effects':
       return afterEffects;
     case 'css':
+    case 'css3':
       return css;
     case 'angular':
       return angular;
     case 'javascript':
       return javascript;
     case 'next js':
+    case 'next.js':
       return nextJS;
     case 'nuxt js':
       return nuxtJS;
     case 'node js':
+    case 'node.js':
     case 'nodejs':
     case 'node':
       return node;
+    case 'express js':
+    case 'express.js':
+    case 'express':
+      return express;
     case 'react':
+    case 'react.js':
       return react;
     case 'svelte':
       return svelte;
     case 'typescript':
       return typescript;
     case 'vue':
+    case 'vue.js':
       return vue;
     case 'bootstrap':
       return bootstrap;
@@ -139,8 +163,14 @@ export const skillsImage = (skill) => {
       return mongoDB;
     case 'mysql':
       return mysql;
+    case 'mariadb':
+      return mariadb;
     case 'postgresql':
       return postgresql;
+    case 'redis':
+      return redis;
+    case 'sqlite':
+      return sqlite;
     case 'tailwind':
       return tailwind;
     case 'vitejs':
@@ -216,7 +246,26 @@ export const skillsImage = (skill) => {
     case 'wordpress':
       return wordpress;
     case 'azure':
+    case 'microsoft azure':
       return azure;
+    case 'digitalocean':
+      return digitalocean;
+    case 'vercel':
+      return vercel;
+    case 'jenkins':
+      return jenkins;
+    case 'github actions':
+      return githubActions;
+    case 'terraform':
+      return terraform;
+    case 'ansible':
+      return ansible;
+    case 'keras':
+      return keras;
+    case 'openai':
+      return openai;
+    case 'langchain':
+      return langchain;
     case 'blender':
       return blender;
     case 'fastify':

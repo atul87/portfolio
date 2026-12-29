@@ -36,112 +36,112 @@ function Navbar() {
         <div className="flex flex-shrink-0 items-center">
           <Link
             href="/"
-            className=" text-[#16f2b3] text-3xl font-bold">
+            className=" text-[var(--accent-primary)] text-3xl font-bold">
             {personalData.name}
           </Link>
         </div>
 
-        {/* Hamburger button — visible only on mobile */}
+        {/* Hamburger button — visible below lg (mobile & tablet portrait) */}
         <button
           ref={menuButtonRef}
-          className="md:hidden flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-md p-2 z-[60] cursor-pointer"
+          className="lg:hidden flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-md p-2 z-[60] cursor-pointer"
           onClick={toggleMenu}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
         >
           <span
-            className={`block h-[2px] w-6 bg-white rounded transition-all duration-300 ${
+            className={`block h-[2px] w-6 bg-white rounded transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 ${
               isOpen ? "rotate-45 translate-y-[7px]" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-white rounded transition-all duration-300 ${
+            className={`block h-[2px] w-6 bg-white rounded transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 ${
               isOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-white rounded transition-all duration-300 ${
+            className={`block h-[2px] w-6 bg-white rounded transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 ${
               isOpen ? "-rotate-45 -translate-y-[7px]" : ""
             }`}
           />
         </button>
 
-        {/* Desktop nav — always visible at md+ */}
-        <ul className="hidden md:flex md:h-auto md:w-auto md:flex-row md:space-x-1 md:border-0 md:opacity-100 text-sm" id="navbar-default">
+        {/* Desktop nav — visible at lg+ so tablet portrait uses drawer cleanly */}
+        <ul className="hidden lg:flex lg:h-auto lg:w-auto lg:flex-row lg:items-center lg:space-x-0.5 lg:border-0 lg:opacity-100 text-sm" id="navbar-default">
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#about">
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#about">
               <div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">ABOUT</div>
             </Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#experience"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EXPERIENCE</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#experience"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EXPERIENCE</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#skills"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">SKILLS</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#skills"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">SKILLS</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#education"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EDUCATION & CERTS</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#education"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EDUCATION</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/blog"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">BLOGS</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/blog"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">BLOGS</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#projects"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">PROJECTS</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#projects"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">PROJECTS</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#research"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">RESEARCH</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#research"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">RESEARCH</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/gallery"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">GALLERY</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/gallery"><div className="text-sm text-white transition-colors duration-300 hover:text-pink-600">GALLERY</div></Link>
           </li>
           <li>
-            <Link className="block px-4 py-2 no-underline outline-none hover:no-underline" href="/#contact"><div className="text-sm text-[#16f2b3] font-medium transition-colors duration-300 hover:text-pink-600">CONTACT</div></Link>
+            <Link className="block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap" href="/#contact"><div className="text-sm text-[var(--accent-primary)] font-medium transition-colors duration-300 hover:text-pink-600">CONTACT</div></Link>
           </li>
         </ul>
 
-        {/* Mobile drawer overlay */}
+        {/* Mobile/tablet drawer overlay */}
         {isOpen && (
           <div
-            className="fixed inset-0 bg-black/60 z-40 md:hidden"
+            className="fixed inset-0 bg-black/60 z-40 lg:hidden"
             onClick={closeMenu}
             aria-hidden="true"
           />
         )}
 
-        {/* Mobile slide-in menu */}
+        {/* Mobile/tablet slide-in menu */}
         <div
-          className={`fixed top-0 right-0 h-full w-64 bg-[#0d1224] border-l border-[#1b2c68] z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
+          className={`fixed top-0 right-0 h-full w-64 bg-[var(--bg-canvas)] border-l border-[var(--border-blue)] z-50 transform transition-transform duration-300 ease-in-out lg:hidden ${
             isOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0 invisible pointer-events-none"
           }`}
           aria-hidden={!isOpen}
         >
           <div className="flex flex-col pt-20 px-6 gap-2">
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#about" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#about" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">ABOUT</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#experience" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#experience" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EXPERIENCE</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#skills" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#skills" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">SKILLS</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#education" onClick={closeMenu}>
-              <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EDUCATION & CERTS</span>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#education" onClick={closeMenu}>
+              <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">EDUCATION</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/blog" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/blog" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">BLOGS</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#projects" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#projects" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">PROJECTS</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/#research" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/#research" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">RESEARCH</span>
             </Link>
-            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[#1b2c68]" href="/gallery" onClick={closeMenu}>
+            <Link className="block py-3 no-underline outline-none hover:no-underline border-b border-[var(--border-blue)]" href="/gallery" onClick={closeMenu}>
               <span className="text-sm text-white transition-colors duration-300 hover:text-pink-600">GALLERY</span>
             </Link>
             <Link className="block py-3 no-underline outline-none hover:no-underline" href="/#contact" onClick={closeMenu}>
-              <span className="text-sm text-[#16f2b3] transition-colors duration-300 hover:text-pink-600">CONTACT</span>
+              <span className="text-sm text-[var(--accent-primary)] transition-colors duration-300 hover:text-pink-600">CONTACT</span>
             </Link>
           </div>
         </div>

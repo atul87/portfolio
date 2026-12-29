@@ -12,7 +12,7 @@ import {
 function getHobbyIcon(iconName) {
   switch (iconName) {
     case "technology":
-      return <FaLaptopCode className="text-[#16f2b3]" size={36} />;
+      return <FaLaptopCode className="text-[var(--accent-primary)]" size={36} />;
     case "news":
       return <FaRegNewspaper className="text-cyan-400" size={34} />;
     case "yoga":
@@ -24,13 +24,13 @@ function getHobbyIcon(iconName) {
     case "travel":
       return <FaPlaneDeparture className="text-pink-400" size={34} />;
     default:
-      return <FaLaptopCode className="text-[#16f2b3]" size={36} />;
+      return <FaLaptopCode className="text-[var(--accent-primary)]" size={36} />;
   }
 }
 
 function HobbiesSection() {
   return (
-    <div id="hobbies" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20">
+    <div id="hobbies" className="relative z-50 border-t my-12 lg:my-24 border-[var(--border-muted)] scroll-mt-20">
       <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
 
       {/* Top Gradient Divider */}
@@ -43,11 +43,11 @@ function HobbiesSection() {
       {/* Section Header */}
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold tracking-wide">
+          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
+          <span className="bg-[var(--bg-elevated)] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold tracking-wide">
             Hobbies
           </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          <span className="w-24 h-[2px] bg-[var(--bg-elevated)]"></span>
         </div>
       </div>
 
@@ -57,13 +57,13 @@ function HobbiesSection() {
           {hobbiesData.map((hobby) => (
             <div
               key={hobby.id}
-              className="group relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-[#11163a]/90 border border-[#1f285c]/80 hover:border-violet-500/60 hover:bg-[#151c4a] transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-violet-900/20 text-center cursor-default min-h-[190px]"
+              className="group relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-[#11163a]/90 border border-[#1f285c]/80 hover:border-violet-500/60 hover:bg-[#151c4a] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-violet-900/20 text-center cursor-default min-h-[190px]"
             >
               {/* Subtle top border gradient accent */}
               <div className="h-[1px] w-3/4 bg-gradient-to-r from-transparent via-violet-500/30 to-transparent absolute top-0" />
 
               {/* Icon */}
-              <div className="mb-4 p-3 rounded-2xl bg-[#090d24] border border-[#1f295c] transition-transform duration-300 group-hover:scale-110 flex items-center justify-center">
+              <div className="mb-4 p-3 rounded-2xl bg-[var(--bg-deep)] border border-[var(--border-indigo)] transition-transform motion-reduce:transition-none duration-300 group-hover:scale-110 flex items-center justify-center">
                 {getHobbyIcon(hobby.iconName)}
               </div>
 

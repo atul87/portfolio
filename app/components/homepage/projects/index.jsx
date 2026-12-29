@@ -81,10 +81,10 @@ const Projects = () => {
       <div className="sticky top-10 z-20">
         <div className="w-[80px] h-[80px] bg-violet-100 rounded-full absolute -top-3 left-0 translate-x-1/2 filter blur-3xl opacity-30 pointer-events-none"></div>
         <div className="flex items-center justify-start relative">
-          <span className="bg-[#1a1443] absolute left-0 w-fit text-white px-5 py-3 text-xl rounded-md font-semibold tracking-wide">
+          <span className="bg-[var(--bg-elevated)] absolute left-0 w-fit text-white px-5 py-3 text-xl rounded-md font-semibold tracking-wide">
             PROJECTS
           </span>
-          <span className="w-full h-[2px] bg-[#1a1443]"></span>
+          <span className="w-full h-[2px] bg-[var(--bg-elevated)]"></span>
         </div>
       </div>
 
@@ -100,7 +100,7 @@ const Projects = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#16f2b3] focus:outline-none ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus:outline-none ${
                 selectedCategory === cat
                   ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-md shadow-pink-500/25 scale-[1.02]"
                   : "bg-[#11152c] text-gray-400 hover:text-white border border-[#232746] hover:border-violet-500/40"
@@ -111,7 +111,7 @@ const Projects = () => {
                 className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
                   selectedCategory === cat
                     ? "bg-black/25 text-white"
-                    : "bg-[#1a1443] text-gray-400"
+                    : "bg-[var(--bg-elevated)] text-gray-400"
                 }`}
               >
                 {categoryCounts[cat] || 0}
@@ -120,8 +120,8 @@ const Projects = () => {
           ))}
         </div>
 
-        <div className="text-center text-xs text-gray-500 mb-8">
-          Showing <strong className="text-gray-300 font-semibold">{filteredProjects.length}</strong> of {projectsData.length} projects
+        <div className="text-center text-xs text-gray-300 mb-8">
+          Showing <strong className="text-white font-semibold">{filteredProjects.length}</strong> of {projectsData.length} projects
         </div>
 
         <div className="flex flex-col gap-6">
@@ -135,7 +135,7 @@ const Projects = () => {
                 zIndex: index + 10,
               }}
             >
-              <div className="box-border flex items-center justify-center rounded shadow-[0_0_30px_0_rgba(0,0,0,0.3)] transition-all duration-[0.5s]">
+              <div className="box-border flex items-center justify-center rounded shadow-[0_0_30px_0_rgba(0,0,0,0.3)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-[0.5s]">
                 <ProjectCard project={project} />
               </div>
             </div>

@@ -24,7 +24,7 @@ export default function KanpurMapCard() {
   };
 
   return (
-    <div className="w-full rounded-2xl border border-[#2a2e5a] bg-[#101123]/90 hover:border-[#16f2b3]/60 transition-all duration-300 p-4 sm:p-5 relative overflow-hidden shadow-2xl shadow-indigo-950/40">
+    <div className="w-full rounded-2xl border border-[var(--border-panel)] bg-[var(--bg-panel)]/90 hover:border-[var(--accent-primary)]/60 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 p-4 sm:p-5 relative overflow-hidden shadow-2xl shadow-indigo-950/40">
       {/* Ambient background glow */}
       <Image
         src="/blur-23.svg"
@@ -36,13 +36,13 @@ export default function KanpurMapCard() {
       />
 
       {/* Card Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#1f295c]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-indigo)]">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#16f2b3]/10 text-[#16f2b3]">
-            <SiGooglemaps size={18} />
+          <div className="p-1.5 rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">
+            <SiGooglemaps size={18} aria-hidden="true" />
           </div>
           <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#16f2b3]">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
               Location & Native Base
             </span>
             <p className="text-[11px] text-gray-400 font-mono">
@@ -51,13 +51,13 @@ export default function KanpurMapCard() {
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
           Native Base
         </span>
       </div>
 
       {/* Google Map iframe */}
-      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full min-h-[240px] sm:min-h-[270px] rounded-xl overflow-hidden border border-[#2a2e5a] hover:border-[#16f2b3]/50 transition-all duration-300 bg-[#090d24] shadow-inner mb-4">
+      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full min-h-[240px] sm:min-h-[270px] rounded-xl overflow-hidden border border-[var(--border-panel)] hover:border-[var(--accent-primary)]/50 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 bg-[var(--bg-deep)] shadow-inner mb-4">
         <iframe
           src={mapEmbedUrl}
           title="Google Maps Location - Awas Vikas Hanspuram Naubasta Kanpur"
@@ -67,13 +67,13 @@ export default function KanpurMapCard() {
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="w-full h-full filter contrast-[1.05] brightness-[0.92] hover:brightness-100 transition-all duration-300"
+          className="w-full h-full filter contrast-[1.05] brightness-[0.92] hover:brightness-100 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300"
         />
       </div>
 
       {/* Address Details & Metadata */}
       <div className="space-y-3">
-        <div className="p-3.5 rounded-xl bg-[#121942]/70 border border-[#1d2760] flex items-start justify-between gap-3">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-indigo)]/70 border border-[#1d2760] flex items-start justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <FaMapMarkerAlt className="text-pink-400 mt-1 shrink-0" size={15} />
             <div>
@@ -94,8 +94,8 @@ export default function KanpurMapCard() {
           >
             {copied ? (
               <>
-                <FaCheck size={11} className="text-[#16f2b3]" />
-                <span className="text-[#16f2b3]">Copied!</span>
+                <FaCheck size={11} className="text-[var(--accent-primary)]" />
+                <span className="text-[var(--accent-primary)]">Copied!</span>
               </>
             ) : (
               <>
@@ -108,27 +108,27 @@ export default function KanpurMapCard() {
 
         {/* Location Tags */}
         <div className="flex flex-wrap gap-1.5 pt-1">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-gray-300 border border-[#222d6e]">
-            <FaMapMarkerAlt size={10} className="text-[#16f2b3]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-gray-300 border border-[var(--border-chip)]">
+            <FaMapMarkerAlt size={10} className="text-[var(--accent-primary)]" aria-hidden="true" />
             <span>Naubasta, Kanpur</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-[#16f2b3] border border-[#222d6e]">
-            <FaGraduationCap size={11} className="text-[#16f2b3]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-[var(--accent-primary)] border border-[var(--border-chip)]">
+            <FaGraduationCap size={11} className="text-[var(--accent-primary)]" aria-hidden="true" />
             <span>Final-Year B.Tech CSE (&apos;27)</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[#161d4a] text-gray-300 border border-[#222d6e]">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--bg-chip)] text-gray-300 border border-[var(--border-chip)]">
             <FaGlobeAmericas size={10} className="text-violet-400" aria-hidden="true" />
             <span>Relocation / Remote Ready</span>
           </span>
         </div>
 
         {/* Quick Action Buttons */}
-        <div className="pt-2 border-t border-[#1f295c]/60 flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-2 border-t border-[var(--border-indigo)]/60 flex flex-wrap items-center justify-between gap-2">
           <a
             href={googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-violet-600/30 hover:bg-violet-600/50 text-violet-200 border border-violet-500/40 hover:border-violet-400 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-violet-600/30 hover:bg-violet-600/50 text-violet-200 border border-violet-500/40 hover:border-violet-400 transition-[transform,opacity,background-color,border-color,color,box-shadow] cursor-pointer"
           >
             <FaExternalLinkAlt size={11} />
             <span>Open in Maps</span>
@@ -138,7 +138,7 @@ export default function KanpurMapCard() {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#16f2b3]/20 hover:bg-[#16f2b3]/30 text-[#16f2b3] border border-[#16f2b3]/40 hover:border-[#16f2b3] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[var(--accent-primary)]/20 hover:bg-[var(--accent-primary)]/30 text-[var(--accent-primary)] border border-[var(--accent-primary)]/40 hover:border-[var(--accent-primary)] transition-[transform,opacity,background-color,border-color,color,box-shadow] cursor-pointer"
           >
             <FaDirections size={12} />
             <span>Get Directions</span>

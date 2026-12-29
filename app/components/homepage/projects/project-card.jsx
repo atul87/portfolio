@@ -15,14 +15,14 @@ function ProjectCard({ project }) {
   };
 
   return (
-    <div className="from-[#0d1224] border-[#1b2c68a0] relative rounded-xl border bg-gradient-to-r to-[#0a0d37] w-full overflow-hidden shadow-2xl transition-all duration-300 hover:border-violet-500/50">
+    <div className="from-[var(--bg-canvas)] border-[var(--border-subtle)] relative rounded-xl border bg-gradient-to-r to-[var(--bg-surface)] w-full overflow-hidden shadow-2xl transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:border-violet-500/50">
       <div className="flex flex-row">
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
         <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
       </div>
 
       {/* Terminal Title Bar */}
-      <div className="px-4 lg:px-6 py-3 flex items-center justify-between border-b border-indigo-950/60 bg-[#0d1224]/90 gap-2">
+      <div className="px-4 lg:px-6 py-3 flex items-center justify-between border-b border-indigo-950/60 bg-[var(--bg-canvas)]/90 gap-2">
         <div className="flex items-center gap-2 shrink-0">
           <span className="text-[11px] font-mono text-gray-400 bg-[#121840] px-2 py-0.5 rounded border border-indigo-900/50">
             project_{project.id || 1}.ts
@@ -30,7 +30,7 @@ function ProjectCard({ project }) {
         </div>
 
         <div className="flex-1 px-2 text-center min-w-0">
-          <span className="text-[#16f2b3] font-bold text-xs sm:text-sm lg:text-base tracking-wide truncate block">
+          <span className="text-[var(--accent-primary)] font-bold text-xs sm:text-sm lg:text-base tracking-wide truncate block">
             {project.name}
           </span>
         </div>
@@ -40,12 +40,12 @@ function ProjectCard({ project }) {
             onClick={handleCopy}
             aria-label="Copy project details"
             title={copied ? "Copied!" : "Copy project details"}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono text-gray-400 hover:text-white bg-[#1a1443]/60 hover:bg-[#1a1443] border border-violet-500/30 transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#16f2b3] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono text-gray-400 hover:text-white bg-[var(--bg-elevated)]/60 hover:bg-[var(--bg-elevated)] border border-violet-500/30 transition-[transform,opacity,background-color,border-color,color,box-shadow] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-primary)] cursor-pointer"
           >
             {copied ? (
               <>
-                <FaCheck size={11} className="text-[#16f2b3]" />
-                <span className="text-[#16f2b3] hidden sm:inline">Copied!</span>
+                <FaCheck size={11} className="text-[var(--accent-primary)]" />
+                <span className="text-[var(--accent-primary)] hidden sm:inline">Copied!</span>
               </>
             ) : (
               <>
@@ -78,7 +78,7 @@ function ProjectCard({ project }) {
             <span className="text-gray-400">{` ['`}</span>
             {project.tools.map((tag, i) => (
               <React.Fragment key={i}>
-                <span className="text-amber-300 hover:text-[#16f2b3] transition-colors cursor-default">
+                <span className="text-amber-300 hover:text-[var(--accent-primary)] transition-colors cursor-default">
                   {tag}
                 </span>
                 {project.tools?.length - 1 !== i && (
@@ -106,13 +106,13 @@ function ProjectCard({ project }) {
         </code>
 
         {/* Action Buttons & Badges */}
-        <div className="mt-6 flex flex-wrap items-center gap-3 pt-3 border-t border-[#1b2c68a0]/40">
+        <div className="mt-6 flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--border-subtle)]/40">
           {project.code && (
             <Link
               href={project.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#16f2b3]/60 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#16f2b3] transition-all duration-300 hover:bg-[#16f2b3] hover:text-[#0d1224] focus-visible:ring-2 focus-visible:ring-[#16f2b3] focus:outline-none"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/60 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:bg-[var(--accent-primary)] hover:text-[var(--bg-canvas)] focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus:outline-none"
             >
               <FaGithub size={13} />
               <span>Code</span>
@@ -124,7 +124,7 @@ function ProjectCard({ project }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-pink-500/60 bg-pink-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pink-400 transition-all duration-300 hover:bg-pink-500 hover:text-white focus-visible:ring-2 focus-visible:ring-pink-400 focus:outline-none shadow-sm hover:shadow-pink-500/25"
+              className="inline-flex items-center gap-2 rounded-full border border-pink-500/60 bg-pink-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-pink-400 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:bg-pink-500 hover:text-white focus-visible:ring-2 focus-visible:ring-pink-400 focus:outline-none shadow-sm hover:shadow-pink-500/25"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>

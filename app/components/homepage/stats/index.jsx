@@ -9,8 +9,8 @@ const stats = [
     label: "Public Repositories",
     value: "13",
     subtext: "GitHub projects & experiments",
-    icon: <BsJournalCode className="text-[#16f2b3]" size={24} />,
-    borderColor: "hover:border-[#16f2b3]/60",
+    icon: <BsJournalCode className="text-[var(--accent-primary)]" size={24} />,
+    borderColor: "hover:border-[var(--accent-primary)]/60",
   },
   {
     label: "IEEE Research Papers",
@@ -23,14 +23,14 @@ const stats = [
     label: "DSA Problems Solved",
     value: "500+",
     subtext: "LeetCode, GFG & Code360",
-    icon: <SiLeetcode className="text-amber-400" size={24} />,
+    icon: <SiLeetcode aria-hidden="true" className="text-amber-400" size={24} />,
     borderColor: "hover:border-amber-400/60",
   },
   {
     label: "Coding Competitions",
-    value: "Top 20%",
-    subtext: "NCAT & TCS CodeVita 7,007",
-    icon: <FaLayerGroup className="text-violet-400" size={24} />,
+    value: "#75",
+    subtext: "Young Turks '26 & CodeVita",
+    icon: <FaLayerGroup aria-hidden="true" className="text-violet-400" size={24} />,
     borderColor: "hover:border-violet-400/60",
   },
   {
@@ -49,13 +49,13 @@ export default function StatsSection() {
         {stats.map((stat, index) => (
           <div
             key={index}
-            className={`p-4 rounded-xl frosted-glass border border-[#1b2c68a0] transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-violet-900/20 ${stat.borderColor} flex flex-col justify-between overflow-hidden`}
+            className={`p-4 rounded-xl frosted-glass border border-[var(--border-subtle)] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-violet-900/20 ${stat.borderColor} flex flex-col justify-between overflow-hidden`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-xl lg:text-[1.6rem] leading-tight font-extrabold text-white tracking-tight whitespace-nowrap">
                 {stat.value}
               </span>
-              <div className="p-2 rounded-lg bg-[#0d1224] border border-[#252a48]">
+              <div className="p-2 rounded-lg bg-[var(--bg-canvas)] border border-[#252a48]">
                 {stat.icon}
               </div>
             </div>

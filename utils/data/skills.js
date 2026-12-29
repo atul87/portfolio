@@ -1,110 +1,138 @@
+export const skillCategories = [
+  {
+    id: 'front-end',
+    label: 'Front-End',
+    skills: [
+      { name: 'JavaScript', iconKey: 'javascript', type: 'svg' },
+      { name: 'React.js', iconKey: 'react', type: 'svg' },
+      { name: 'Next.js', iconKey: 'next js', type: 'svg', badge: 'light-circle' },
+      { name: 'Vue.js', iconKey: 'vue', type: 'svg' },
+      { name: 'HTML5', iconKey: 'html', type: 'svg' },
+      { name: 'CSS3', iconKey: 'css', type: 'svg' },
+    ],
+  },
+  {
+    id: 'back-end',
+    label: 'Back-End',
+    skills: [
+      { name: 'Python', iconKey: 'python', type: 'svg' },
+      { name: 'PHP', iconKey: 'php', type: 'icon', brandColor: '#0f172a', badge: 'php-pill' },
+      { name: '.NET', iconKey: '.net', type: 'svg' },
+      { name: 'Java', iconKey: 'java', type: 'svg' },
+      { name: 'Node.js', iconKey: 'node js', type: 'svg' },
+      { name: 'Express.js', iconKey: 'express.js', type: 'icon', brandColor: '#f8fafc' },
+    ],
+  },
+  {
+    id: 'database',
+    label: 'Database',
+    skills: [
+      { name: 'MySQL', iconKey: 'mysql', type: 'svg', badge: 'light-circle' },
+      { name: 'MariaDB', iconKey: 'mariadb', type: 'icon', brandColor: '#003545', badge: 'light-circle' },
+      { name: 'PostgreSQL', iconKey: 'postgresql', type: 'svg' },
+      { name: 'MongoDB', iconKey: 'mongodb', type: 'svg' },
+      { name: 'Redis', iconKey: 'redis', type: 'icon', brandColor: '#dc382d' },
+      { name: 'SQLite', iconKey: 'sqlite', type: 'svg' },
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud',
+    skills: [
+      { name: 'AWS', iconKey: 'aws', type: 'svg', badge: 'light-circle' },
+      { name: 'Microsoft Azure', iconKey: 'azure', type: 'svg' },
+      { name: 'Google Cloud', iconKey: 'gcp', type: 'svg' },
+      { name: 'Firebase', iconKey: 'firebase', type: 'svg' },
+      { name: 'DigitalOcean', iconKey: 'digitalocean', type: 'icon', brandColor: '#0080ff' },
+      { name: 'Vercel', iconKey: 'vercel', type: 'icon', brandColor: '#ffffff' },
+    ],
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    skills: [
+      { name: 'Docker', iconKey: 'docker', type: 'svg' },
+      { name: 'Kubernetes', iconKey: 'kubernetes', type: 'svg' },
+      { name: 'Jenkins', iconKey: 'jenkins', type: 'icon', brandColor: '#d24939', badge: 'light-circle' },
+      { name: 'GitHub Actions', iconKey: 'github actions', type: 'icon', brandColor: '#2088ff' },
+      { name: 'Terraform', iconKey: 'terraform', type: 'icon', brandColor: '#7b42bc' },
+      { name: 'Ansible', iconKey: 'ansible', type: 'icon', brandColor: '#ffffff', badge: 'dark-circle' },
+    ],
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI/ML',
+    skills: [
+      { name: 'TensorFlow', iconKey: 'tensorflow', type: 'svg' },
+      { name: 'PyTorch', iconKey: 'pytorch', type: 'svg' },
+      { name: 'Scikit-learn', iconKey: 'scikit-learn', type: 'svg' },
+      { name: 'Keras', iconKey: 'keras', type: 'icon', brandColor: '#ffffff', badge: 'keras-square' },
+      { name: 'OpenAI', iconKey: 'openai', type: 'icon', brandColor: '#f8fafc' },
+      { name: 'LangChain', iconKey: 'langchain', type: 'custom-langchain' },
+    ],
+  },
+  {
+    id: 'ui-ux',
+    label: 'UI/UX',
+    skills: [
+      { name: 'Figma', iconKey: 'figma', type: 'svg' },
+      { name: 'Adobe XD', iconKey: 'adobe xd', type: 'svg' },
+      { name: 'Sketch', iconKey: 'sketch', type: 'svg' },
+      { name: 'Canva', iconKey: 'canva', type: 'svg' },
+      { name: 'Photoshop', iconKey: 'photoshop', type: 'svg' },
+      { name: 'Illustrator', iconKey: 'illustrator', type: 'svg' },
+    ],
+  },
+];
+
+// Flat list kept for backward compatibility (e.g. chatbot context and unit tests).
 export const skillsData = [
+  'JavaScript',
+  'React.js',
+  'Next.js',
+  'Vue.js',
+  'HTML5',
+  'CSS3',
   'Python',
+  'PHP',
+  '.NET',
   'Java',
-  'HTML',
-  'CSS',
-  'Javascript',
-  'React',
-  'Next JS',
-  'Node JS',
+  'Node.js',
+  'Express.js',
+  'MySQL',
+  'MariaDB',
+  'PostgreSQL',
+  'MongoDB',
+  'Redis',
+  'SQLite',
+  'AWS',
+  'Microsoft Azure',
+  'Google Cloud',
+  'Firebase',
+  'DigitalOcean',
+  'Vercel',
+  'Docker',
+  'Kubernetes',
+  'Jenkins',
+  'GitHub Actions',
+  'Terraform',
+  'Ansible',
+  'TensorFlow',
+  'PyTorch',
+  'Scikit-learn',
+  'Keras',
+  'OpenAI',
+  'LangChain',
+  'Figma',
+  'Adobe XD',
+  'Sketch',
+  'Canva',
+  'Photoshop',
+  'Illustrator',
   'Typescript',
   'Tailwind',
-  'MongoDB',
-  'MySQL',
   'Pandas',
   'Numpy',
-  'Sklearn',
-  'Tensorflow',
   'Bootstrap',
-  'Docker',
   'Git',
-  'Figma'
-]
-
-// Choose your skills from below. Make sure it's in the same format and spelled correctly.
-// Add more skills here only if they have a matching icon in utils/skill-image.js.
-
-
-// AVAILABLE SKILLS
-
-/* 
-  HTML
-  CSS
-  JS 
-  React
-  Next JS
-  Nuxt JS
-  Node JS
-  Vue
-  Angular
-  Docker
-  Photoshop
-  Illustrator
-  Svelte
-  GCP
-  Azure
-  Fastify
-  Haxe
-  Ionic
-  Markdown
-  Microsoft Office
-  Picsart
-  Sketch
-  Unity
-  WolframAlpha
-  Adobe XD
-  After Effects
-  Bootstrap
-  Bulma
-  CapacitorJs
-  Coffeescript
-  MemSQL
-  C
-  C++
-  C#
-  Python
-  Java
-  Julia
-  Matlab
-  Swift
-  Ruby
-  Kotlin
-  Go
-  PHP
-  Flutter
-  Dart
-  Typescript
-  Swift
-  Git
-  Figma
-  Canva
-  Ubuntu
-  Bootstrap
-  MongoDB
-  Tailwind
-  ViteJS
-  VuetifyJS
-  MySQL
-  PostgreSQL
-  Prisma
-  AWS
-  Firebase
-  Blender
-  Premiere Pro
-  Adobe Audition
-  Deno
-  Django
-  Gimp
-  Graphql
-  Lightroom
-  MaterialUI
-  Nginx
-  Numpy
-  OpenCV
-  Pytorch
-  Selenium
-  Strapi
-  Tensorflow
-  Webex
-  Wordpress
-*/
+];

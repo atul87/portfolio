@@ -41,83 +41,83 @@ function HeroSection() {
       />
 
       <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8">
-        <div className="order-2 lg:order-1 flex flex-col items-start justify-center p-2 pb-20 md:pb-10 lg:pt-10">
+        <div className="order-1 lg:order-1 flex flex-col items-start justify-center p-2 pb-6 md:pb-10 lg:pt-10">
           <h1 className="text-3xl font-bold leading-10 text-white md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
             Hello, <br />
             I&apos;m <span className="text-pink-500">{personalData.name}</span>, an{" "}
-            <span className="text-[#16f2b3]">{personalData.designation}</span>.
+            <span className="text-[var(--accent-primary)]">{personalData.designation}</span>.
           </h1>
 
-          <div className="my-12 flex items-center gap-5">
+          <div className="my-10 sm:my-12 flex flex-wrap items-center gap-1 sm:gap-4">
             <Link
               href={personalData.github}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="GitHub Profile"
             >
-              <BsGithub size={30} />
+              <BsGithub size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.linkedIn}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="LinkedIn Profile"
             >
-              <BsLinkedin size={30} />
+              <BsLinkedin size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.leetcode}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="LeetCode Profile"
             >
-              <SiLeetcode size={30} />
+              <SiLeetcode size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.geeksforgeeks}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="GeeksforGeeks Profile"
             >
-              <SiGeeksforgeeks size={30} />
+              <SiGeeksforgeeks size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.code360}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="Naukri Code360 Profile"
             >
-              <FaLaptopCode size={30} />
+              <FaLaptopCode size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.hackerrank}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="HackerRank Profile"
             >
-              <SiHackerrank size={30} />
+              <SiHackerrank size={28} aria-hidden="true" />
             </Link>
             <Link
               href={personalData.researchGate}
               target='_blank'
               rel="noopener noreferrer"
-              className="transition-all text-pink-500 hover:scale-125 duration-300"
+              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-transform text-pink-500 hover:scale-125 duration-300 motion-reduce:transition-none"
               aria-label="ResearchGate Profile"
             >
-              <SiResearchgate size={30} />
+              <SiResearchgate size={28} aria-hidden="true" />
             </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Magnetic>
-              <Link href="#contact" className="group flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 p-[1px] transition-all duration-300 hover:from-pink-500 hover:to-violet-600">
-                <span className="flex h-full items-center gap-1 rounded-full bg-[#0d1224] px-3 py-3 text-center text-xs font-medium uppercase tracking-wider text-white transition-all duration-200 ease-out group-hover:gap-3 md:px-8 md:py-4 md:text-sm md:font-semibold">
+              <Link href="#contact" className="group flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 p-[1px] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:from-pink-500 hover:to-violet-600">
+                <span className="flex h-full items-center gap-1 rounded-full bg-[var(--bg-canvas)] px-3 py-3 text-center text-xs font-medium uppercase tracking-wider text-white transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-200 ease-out group-hover:gap-3 md:px-8 md:py-4 md:text-sm md:font-semibold">
                   Contact me
                   <RiContactsFill size={16} />
                 </span>
@@ -126,7 +126,7 @@ function HeroSection() {
 
             <Magnetic>
               <Link
-                className="flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-3 text-center text-xs font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:gap-3 hover:text-white hover:no-underline md:px-8 md:py-4 md:text-sm md:font-semibold"
+                className="flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-3 text-center text-xs font-medium uppercase tracking-wider text-white no-underline transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-200 ease-out hover:gap-3 hover:text-white hover:no-underline md:px-8 md:py-4 md:text-sm md:font-semibold"
                 role="button"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -141,16 +141,16 @@ function HeroSection() {
           </div>
 
         </div>
-        <div className="order-1 lg:order-2 from-[#0d1224] border-[#1b2c68a0] relative rounded-lg border bg-gradient-to-r to-[#0a0d37]">
+        <div className="order-2 lg:order-2 from-[var(--bg-canvas)] border-[var(--border-subtle)] relative rounded-lg border bg-gradient-to-r to-[var(--bg-surface)]">
           <div className="flex flex-row">
             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
             <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
           </div>
-          <div className="px-4 lg:px-8 py-3 flex items-center justify-between border-b border-indigo-900 bg-[#0a0d37]/60">
+          <div className="px-4 lg:px-8 py-3 flex items-center justify-between border-b border-indigo-900 bg-[var(--bg-surface)]/60">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-medium text-gray-400">developer.ts</span>
             </div>
-            <span className="text-[11px] font-mono text-[#16f2b3]/80">TypeScript</span>
+            <span className="text-[11px] font-mono text-[var(--accent-primary)]/80">TypeScript</span>
           </div>
           <div className="overflow-hidden border-t-[2px] border-indigo-900 px-4 lg:px-8 py-4 lg:py-8">
             <code className="font-mono text-xs md:text-sm lg:text-base">

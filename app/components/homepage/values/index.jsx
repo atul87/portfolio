@@ -65,20 +65,20 @@ export default function WhatIValueSection() {
           return (
             <div
               key={item.id}
-              className={`relative rounded-2xl border border-[#1b2c68a0] frosted-glass p-6 sm:p-7 shadow-xl shadow-indigo-950/30 transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl hover:shadow-violet-950/40 group overflow-hidden ${item.hoverBorder}`}
+              className={`relative rounded-2xl border border-[var(--border-subtle)] frosted-glass p-6 sm:p-7 shadow-xl shadow-indigo-950/30 transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-2xl hover:shadow-violet-950/40 group overflow-hidden ${item.hoverBorder}`}
             >
               {/* Top Accent Gradient Border on Hover */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#16f2b3]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent-primary)]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Icon Container */}
               <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center border mb-5 transition-transform duration-300 group-hover:scale-110 ${item.iconBg} ${item.iconColor}`}
+                className={`w-12 h-12 rounded-xl flex items-center justify-center border mb-5 transition-transform motion-reduce:transition-none duration-300 group-hover:scale-110 ${item.iconBg} ${item.iconColor}`}
               >
                 <Icon size={22} />
               </div>
 
               {/* Card Title */}
-              <h3 className="text-white text-lg sm:text-xl font-bold tracking-tight mb-2.5 group-hover:text-[#16f2b3] transition-colors">
+              <h3 className="text-white text-lg sm:text-xl font-bold tracking-tight mb-2.5 group-hover:text-[var(--accent-primary)] transition-colors">
                 {item.title}
               </h3>
 

@@ -107,7 +107,7 @@ export default function PortfolioChatbot() {
     <div className="portfolio-chat">
       {isOpen && (
         <section
-          className="portfolio-chat__panel animate-fadeIn"
+          className="portfolio-chat__panel animate-fadeIn motion-reduce:animate-none"
           role="dialog"
           aria-label="Atul's portfolio assistant"
           aria-modal="false"

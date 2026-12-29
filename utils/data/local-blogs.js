@@ -1,5 +1,15 @@
 export const localBlogs = [
   {
+    slug: "naukri-campus-young-turks-2026-journey",
+    title: "From #1318 to #75: My Journey in Naukri Campus Young Turks 2026",
+    description: "Climbing from #1318 in Round 1 aptitude to #75 nationwide in Round 2 of the Coding, Data Science & AI track at Naukri Campus Young Turks 2026.",
+    tags: ["Young Turks 2026", "Data Science & AI", "Competitions", "Naukri Campus"],
+    dateLabel: "Competitions · Dec 2026",
+    readTime: "3 min read",
+    iconType: "code",
+    sourcePost: "https://lnkd.in/p/gkQ8hzR6",
+  },
+  {
     slug: "federated-learning-cyber-defence",
     title: "Federated Learning for Cyber Defence: Privacy-Preserving Threat Detection",
     description: "How combining Federated Learning with SHAP explainability and Deep RL allows critical infrastructure networks to detect zero-day attacks without sharing raw operational telemetry.",

@@ -71,8 +71,9 @@ test.describe("Blog & Article Reader Suite", () => {
     await expect(homeBtn).toBeVisible();
   });
 
-  test("all 5 local blog articles render successfully with complete body content", async ({ page }) => {
+  test("all 6 local blog articles render successfully with complete body content", async ({ page }) => {
     const slugs = [
+      "naukri-campus-young-turks-2026-journey",
       "federated-learning-cyber-defence",
       "civic-tech-beyond-code-civicconnect",
       "concept-to-clarity-180-seconds",
