@@ -178,7 +178,7 @@ function Navbar() {
 
           {/* Desktop nav — visible at lg+ so tablet portrait uses drawer cleanly */}
           <ul
-            className="hidden lg:flex lg:h-auto lg:w-auto lg:flex-row lg:items-center lg:space-x-0.5 lg:border-0 lg:opacity-100 text-sm"
+            className="hidden lg:flex lg:h-auto lg:w-auto lg:flex-row lg:items-center lg:gap-1 lg:border-0 lg:opacity-100 text-sm"
             id="navbar-default"
           >
             {NAV_ITEMS.map((item) => {
@@ -186,28 +186,32 @@ function Navbar() {
               return (
                 <li key={item.href}>
                   <Link
-                    className="group relative block px-2.5 xl:px-4 py-2 no-underline outline-none hover:no-underline whitespace-nowrap"
+                    className={`group relative inline-flex items-center justify-center rounded-xl px-2.5 xl:px-3.5 py-2 no-underline outline-none hover:no-underline whitespace-nowrap transition-transform duration-200 hover:-translate-y-px active:translate-y-0 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
+                      active
+                        ? "bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-[0_6px_18px_rgba(22,242,179,0.22)]"
+                        : ""
+                    }`}
                     href={item.href}
                     aria-current={active ? (item.routePrefix ? "page" : "location") : undefined}
                     data-nav-active={active ? "true" : "false"}
                   >
+                    {!active && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-xl border border-[var(--border-blue)] bg-[var(--bg-elevated)]/90 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                      />
+                    )}
                     <span
-                      className={`text-sm transition-colors duration-200 ${
-                        item.accent
-                          ? "font-medium text-[var(--accent-primary)] hover:text-pink-400"
-                          : active
-                            ? "font-medium text-[var(--accent-primary)]"
-                            : "text-white hover:text-pink-400"
+                      className={`relative z-10 text-xs xl:text-sm transition-colors duration-200 ${
+                        active
+                          ? "font-semibold text-[var(--accent-ink)]"
+                          : item.accent
+                            ? "font-semibold text-[var(--accent-primary)] group-hover:text-white"
+                            : "font-medium text-white group-hover:text-[var(--accent-primary)]"
                       }`}
                     >
                       {item.label}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-2.5 xl:inset-x-4 bottom-0.5 h-[2px] origin-left rounded-full bg-[var(--accent-primary)] transition-transform duration-200 motion-reduce:transition-none ${
-                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
-                      }`}
-                    />
                   </Link>
                 </li>
               );
